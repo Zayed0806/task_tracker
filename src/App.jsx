@@ -19,9 +19,24 @@ function App() {
     setDescription(""); 
   };
 
-const deleteTask = (index) => {
+  const deleteTask = (index) => {
     setTasks((prevTasks) => prevTasks.filter((_, i) => i !== index));
-};
+  };
+
+  const editTask = (index) => {
+  if (taskName.trim() === "" || deadline.trim()==="") return;
+  setTasks((prevTasks) =>
+    prevTasks.map((task, i) =>
+      i === index
+        ? {
+            name: (taskName=="") ? name : taskName,
+            deadline: deadline,
+            description: description,
+          }
+        : task
+      )
+    );
+  };
 
   return (
     <div className="main-container" style={{ padding: "20px", fontFamily: "Times New Roman" }}>
@@ -51,7 +66,7 @@ const deleteTask = (index) => {
       <div className='Cards-Cont'>
       {tasks.map((task, index) =>
       <Card key={index} task={task.name} desc={task.description} deadline={task.deadline} 
-      onDelete={() => deleteTask(index)}/>
+      onDelete={() => deleteTask(index)} onEdit={() => editTask(index)}/>
       )} 
       </div>
     </div>

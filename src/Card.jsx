@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import Button from "./Button";
 
-function Card ({task, desc, deadline, onDelete}) { 
+function Card ({task, desc, deadline, onDelete, onEdit}) { 
     const [now, setNow] = useState(new Date());
     const today = now;
     const due = new Date (deadline); 
@@ -27,7 +27,8 @@ function Card ({task, desc, deadline, onDelete}) {
             <p className={secs <= 0 ? "overdue" : "time"}>
                 {secs > 0 ? `${days}d ${hours}h ${mins}m ${rsecs}s left`: "Overdue"}
             </p>
-            <Button text="Delete" func={onDelete} />
+            <Button id="Card-Del" text="Delete" func={onDelete} />
+            <Button id="Card-Edit" text="Edit" func={onEdit} />
         </div>
         ) 
 }
